@@ -9,6 +9,18 @@ Application de bureau en C++17 avec Qt 6 Widgets, Qt SQL, Qt Network et MySQL.
 - Adhérent : inscription, consultation du catalogue, réservation et annulation avant le début d’une séance.
 - Quatre salles de 30, 30, 30 et 50 places. Les créneaux et les capacités sont contrôlés.
 
+## Interface
+
+Le personnel choisit le livre, la salle et les horaires. La capacité apparaît à côté du nom de la salle.
+
+![Formulaire Qt de création d’une séance de lecture](docs/seance.png)
+
+## Réserver la dernière place
+
+La méthode [reserve](main.cpp#L450) verrouille la séance dans une transaction MySQL, vérifie son heure de début et compte les inscriptions avant d’ajouter une réservation. La contrainte unique sur la séance et le membre empêche une double inscription.
+
+Le [projet console](https://github.com/assil-hamimou/club-lecture-cpp) présente la première version du club, centrée sur les emprunts.
+
 ## Fichiers
 
 - `main.cpp` contient les classes et les fenêtres Qt.
