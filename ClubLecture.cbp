@@ -33,6 +33,7 @@
       <Add library="Qt6Widgets" />
       <Add library="Qt6Gui" />
       <Add library="Qt6Sql" />
+      <Add library="Qt6Network" />
       <Add library="Qt6Core" />
       <Add library="mingw32" />
       <Add library="Qt6EntryPoint" />

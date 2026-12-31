@@ -1,6 +1,6 @@
 # Club de lecture — Phase 2
 
-Application de bureau en C++17 avec Qt 6 Widgets, Qt SQL et MySQL.
+Application de bureau en C++17 avec Qt 6 Widgets, Qt SQL, Qt Network et MySQL.
 
 ## Fonctionnalités
 
@@ -18,7 +18,7 @@ Application de bureau en C++17 avec Qt 6 Widgets, Qt SQL et MySQL.
 
 ## Installation
 
-Installer Qt 6 avec Widgets, SQL et le pilote QMYSQL, un compilateur C++ compatible et MySQL. Sous Windows, le projet Code::Blocks utilise les bibliothèques de `C:/msys64/ucrt64`. Adapter ces chemins si nécessaire.
+Installer Qt 6 avec Widgets, SQL, Network et le pilote QMYSQL, un compilateur C++ compatible et MySQL. Sous Windows, le projet Code::Blocks utilise les bibliothèques de `C:/msys64/ucrt64`. Adapter ces chemins si nécessaire.
 
 Importer `schema.sql` dans MySQL avec un compte autorisé à créer la base. Créer ensuite un compte MySQL dédié à l’application avec les droits SELECT, INSERT, UPDATE et DELETE sur `club_lecture`. Choisir un mot de passe local unique.
 
