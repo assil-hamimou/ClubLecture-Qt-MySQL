@@ -1,0 +1,42 @@
+CREATE DATABASE IF NOT EXISTS club_lecture CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE club_lecture;
+CREATE TABLE IF NOT EXISTS users (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ nom VARCHAR(150) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ role ENUM('admin','bibliothecaire','adherent') NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS livres (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ titre VARCHAR(200) NOT NULL,
+ auteur VARCHAR(150) NOT NULL,
+ genre VARCHAR(100) NOT NULL,
+ annee INT NOT NULL,
+ exemplaires INT NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS salles (
+ id INT PRIMARY KEY,
+ nom VARCHAR(60) NOT NULL,
+ capacite INT NOT NULL
+) ENGINE=InnoDB;
+INSERT IGNORE INTO salles VALUES (1,'Salle 1',30),(2,'Salle 2',30),(3,'Salle 3',30),(4,'Grande salle 4',50);
+CREATE TABLE IF NOT EXISTS seances (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ titre VARCHAR(200) NOT NULL,
+ type ENUM('Lecture','Debat') NOT NULL,
+ livre_id INT NOT NULL,
+ salle_id INT NOT NULL,
+ debut DATETIME NOT NULL,
+ fin DATETIME NOT NULL,
+ FOREIGN KEY(livre_id) REFERENCES livres(id),
+ FOREIGN KEY(salle_id) REFERENCES salles(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS reservations (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ seance_id INT NOT NULL,
+ user_id INT NOT NULL,
+ UNIQUE(seance_id,user_id),
+ FOREIGN KEY(seance_id) REFERENCES seances(id) ON DELETE CASCADE,
+ FOREIGN KEY(user_id) REFERENCES users(id)
+) ENGINE=InnoDB;
